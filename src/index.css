@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-school-orange: #FF6B00;
+  --color-school-grey: #1F2937;
+  --color-school-light: #F9FAFB;
+  --color-school-blue: #2563EB;
+  --color-school-green: #10B981;
+  --color-school-yellow: #FBBF24;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply text-gray-900 bg-white overflow-x-hidden font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-lg;
+}
+
+.section-padding {
+  @apply py-16 md:py-24 px-6 md:px-12 max-w-7xl mx-auto;
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at top right, rgba(255, 107, 0, 0.1), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.05), transparent 40%);
+}
+
+.impact-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-school-orange to-orange-400;
+}

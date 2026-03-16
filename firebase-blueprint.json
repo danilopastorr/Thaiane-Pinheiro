@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "Stores user profile information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "director", "teacher", "student", "parent"], "description": "User role" },
+        "studentId": { "type": "string", "description": "Student registration number" },
+        "class": { "type": "string", "description": "Class/Grade (e.g., 8º Ano A)" },
+        "age": { "type": "integer", "description": "Age of the student" },
+        "assignedClass": { "type": "string", "description": "Class assigned to a teacher" },
+        "password": { "type": "string", "description": "User password for demo login" }
+      },
+      "required": ["name", "role", "password"]
+    },
+    "settings": {
+      "title": "Site Settings",
+      "description": "Global configuration for the website.",
+      "type": "object",
+      "properties": {
+        "headerImage": { "type": "string", "description": "URL of the hero background image" },
+        "siteName": { "type": "string" },
+        "gallery": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "List of image URLs for the gallery"
+        }
+      }
+    },
+    "notice": {
+      "title": "Notice",
+      "description": "School announcements for the mural.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["Aviso", "Evento", "Informativo"] },
+        "date": { "type": "string", "format": "date-time" },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["title", "content", "category", "date"]
+    },
+    "grade": {
+      "title": "Grade",
+      "description": "Student grades for disciplines.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "subject": { "type": "string" },
+        "score": { "type": "number" },
+        "absences": { "type": "integer" },
+        "term": { "type": "string", "enum": ["1º Bimestre", "2º Bimestre", "3º Bimestre", "4º Bimestre"] }
+      },
+      "required": ["studentId", "subject", "score", "term"]
+    },
+    "event": {
+      "title": "Event",
+      "description": "Calendar events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" }
+      },
+      "required": ["title", "date"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "user", "description": "Collection of user profiles." },
+    "settings": { "schema": "settings", "description": "Global site settings." },
+    "notices": { "schema": "notice", "description": "Collection of school notices." },
+    "grades": { "schema": "grade", "description": "Collection of student grades." },
+    "events": { "schema": "event", "description": "Collection of school events." }
+  }
+}

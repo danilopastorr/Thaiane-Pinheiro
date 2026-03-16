@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Permite leitura pública de avisos e eventos
+    match /notices/{noticeId} {
+      allow read: if true;
+      allow write: if true; // Temporário para permitir que o admin local salve dados
+    }
+    
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /grades/{gradeId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /team/{memberId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
